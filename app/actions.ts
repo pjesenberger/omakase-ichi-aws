@@ -1,7 +1,6 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { after } from "next/server";
 import { refresh } from "next/cache";
 import { DatabaseError } from "pg";
 import { db } from "@/lib/db";
@@ -130,7 +129,7 @@ export async function book(_: BookingState, form: FormData): Promise<BookingStat
 
   const { email, ...row } = data;
   const booking = toReservation(row);
-  after(() => sendBookingConfirmed(email, booking.name, booking));
+  await sendBookingConfirmed(email, booking.name, booking);
   return { booking };
 }
 
@@ -154,7 +153,7 @@ export async function cancelReservation(form: FormData) {
 
   const { email, ...row } = data;
   const reservation = toReservation(row);
-  after(() => sendBookingCancelled(email, reservation.name, reservation));
+  await sendBookingCancelled(email, reservation.name, reservation);
 }
 
 export async function markArrived(form: FormData) {
