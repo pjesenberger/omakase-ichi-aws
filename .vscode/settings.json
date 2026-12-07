@@ -1,0 +1,15 @@
+{
+  "files.exclude": {
+    "node_modules": true,
+    ".next": true,
+    ".git": true,
+    ".vscode": true,
+    "AGENTS.md": true,
+    "next-env.d.ts": true,
+    "package-lock.json": true,
+    "tsconfig.json": true,
+    "next.config.ts": true,
+    ".gitignore": true,
+    "*.tsbuildinfo": true
+  }
+}

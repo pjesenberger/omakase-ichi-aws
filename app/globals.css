@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Global theme: site colors, fonts and base styles */
+
+@theme inline {
+  --color-cream: #f7f4ee;
+  --color-red-*: initial;
+  --color-red: #8e1f24;
+  --color-black: #000000;
+  --color-ink: #111111;
+  --color-muted: #8a837c;
+  --color-line: #cfc8be;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-cormorant);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-black);
+}
+
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 43px;
+}
+
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: left;
+  line-height: 43px;
+}
